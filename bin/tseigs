@@ -16,8 +16,8 @@ def read_internal_coords_block(stream):
         except ValueError:
             break
     else:
-        raise RuntimeError('List of internal coordinates incomplete')
-    
+        raise EOFError('List of internal coordinates incomplete')
+
     return definitions
 
 
@@ -53,7 +53,7 @@ def make_should_print_vector(show_bonds=True, show_angles=True, show_dihedrals=T
         if name[0] == 'D':
             return show_dihedrals
 
-        raise NotImplementedError(name)
+        raise NotImplementedError(f'Unsupported coordinate type "{name[0]}" in "{name}".')
 
     return should_print_vector
 
@@ -83,7 +83,7 @@ if __name__ == '__main__':
             if 'Initial Parameters' in line:
                 break
         else:
-            raise RuntimeError('No internal coordinates found')
+            raise EOFError('No internal coordinates found')
         
         for _ in range(4):
             stream.readline()
