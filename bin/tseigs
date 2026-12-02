@@ -10,11 +10,11 @@ def read_internal_coords_block(stream):
     definitions = {}
 
     for line in stream:
-        try:
-            _, name, definition, *_ = line.split()
-            definitions[name[:MAX_COORD_NAME_LENGTH]] = definition
-        except ValueError:
+        if line.startswith(' ---'):
             break
+
+        _, name, definition, *_ = line.split()
+        definitions[name[:MAX_COORD_NAME_LENGTH]] = definition
     else:
         raise EOFError('List of internal coordinates incomplete')
 
