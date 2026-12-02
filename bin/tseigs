@@ -50,7 +50,7 @@ if __name__ == '__main__':
                             )
     )
     parser.add_argument('input', help='Gaussian log file')
-    #parser.add_argument('-n', type=int, default=-1, help='Maximum number of eigenvectors to print')
+    parser.add_argument('-n', type=int, default=-1, help='Only show first N eigenvectors (shows all by default)')
     parser.add_argument('-b', action='store_true', help='Include bond lengths')
     parser.add_argument('-a', action='store_true', help='Include bond angles')
     parser.add_argument('-d', action='store_true', help='Include dihedrals')
@@ -96,7 +96,10 @@ if __name__ == '__main__':
             def_line = ''
             val_line = '   '
 
-            for (name, value) in eigs:
+            for i, (name, value) in enumerate(eigs):
+                if args.n > 0 and i >= args.n:
+                    break
+
                 definition = definitions[name[:MAX_COORD_NAME_LENGTH]]
                 
                 if should_print_vector(definition):
