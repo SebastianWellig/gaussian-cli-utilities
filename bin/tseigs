@@ -23,22 +23,18 @@ def read_internal_coords_block(stream):
 
 def read_eigenvectors_block(stream):
     eigs = []
-    while stream:
-        line = stream.readline()
 
-        if not line.startswith('   '):
-            break
-    
-        names = line.split()
+    for _ in range(2):
+        if (
+            not (names_line := stream.readline())
+            or not (values_line := stream.readline())
+        ):
+            raise EOFError('Eigenvector block incomplete')
 
-        line = stream.readline()
-
-        if not line:
-            break
-
-        values = line.split()[1:]
+        names = names_line.split()
+        values = values_line.split()[1:]
         eigs.extend(zip(names, values))
-    
+
     return eigs
 
 
