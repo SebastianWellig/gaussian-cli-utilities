@@ -42,6 +42,22 @@ def read_eigenvectors_block(stream):
     return eigs
 
 
+def make_should_print_vector(show_bonds=True, show_angles=True, show_dihedrals=True):
+    def should_print_vector(name):
+        if name[0] == 'R':
+            return show_bonds
+
+        if name[0] in ['A', 'L']:
+            return show_angles
+
+        if name[0] == 'D':
+            return show_dihedrals
+
+        raise NotImplementedError(name)
+
+    return should_print_vector
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description='Prints eigenvectors of TS optimization for each step',
                             epilog=(
@@ -56,21 +72,11 @@ if __name__ == '__main__':
     parser.add_argument('-d', action='store_true', help='Include dihedrals')
     args = parser.parse_args()
 
-    def should_print_vector(name):
+    if not args.b and not args.a and not args.d:
         # show all if no option is set
-        if not args.b and not args.a and not args.d:
-            return True
-
-        if not args.b and name[0] == 'B':
-            return False
-
-        if not args.a and name[0] in ['A', 'L']:
-            return False
-
-        if not args.d and name[0] == 'D':
-             return False
-        
-        return True
+        should_print_vector = make_should_print_vector(show_bonds=True, show_angles=True, show_dihedrals=True)
+    else:
+        should_print_vector = make_should_print_vector(show_bonds=args.b, show_angles=args.a, show_dihedrals=args.d)
 
     with open(args.input, 'r') as stream:
         for line in stream:
