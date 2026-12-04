@@ -97,7 +97,7 @@ def check_ric_bonds(obmol):
     obmol.SetTitle(__name__)
     obconv = ob.OBConversion()
     obconv.SetOutFormat('gjf')
-    obconv.AddOption('k', ob.OBConversion.OUTOPTIONS, '#T opt=gic guess=only')
+    obconv.AddOption('k', ob.OBConversion.OUTOPTIONS, '#T opt=gic guess=(only,core)')
     job_input = obconv.WriteString(obmol)
     if not job_input:
         raise OSError('Failed to generate Gaussian input')
